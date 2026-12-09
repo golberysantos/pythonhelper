@@ -1,122 +1,221 @@
-# [03] - Convenções de Nomenclatura e Estilos de Escrita (PEP 8)
+# 1.3 - Convenções de Nomenclatura e PEP 8
 
-> **Módulo:** Fundamentos de Python | **Nível:** Básico | **Tempo estimado:** 1h00
-> **Pré-requisitos:** `[02-linguagem-sintaxe-variaveis-e-tipos.md]`
+> **Módulo:** 1 - Fundamentos | **Nível:** Básico | **Tempo estimado:** 40 min
+> **Pré-requisitos:** `01-02-linguagem-sintaxe-variaveis-e-tipos.md`
+> **Versão do Python considerada:** 3.8+ | **Última revisão:** 2026-12-07
 
 ---
 
 ## 🎯 Objetivos de Aprendizagem
 
 Ao final desta aula, você será capaz de:
-- Diferenciar os principais estilos de escrita de nomes (`snake_case`, `PascalCase`, `UPPER_SNAKE_CASE`, `camelCase` e `kebab-case`).
-- Aplicar as convenções oficiais da PEP 8 e da documentação do Python para variáveis, funções, classes, métodos, constantes, módulos e pacotes.
-- Evitar conflitos com nomes reservados e funções nativas (*built-ins*) do Python.
+- Escolher o estilo de nome correto para variáveis, constantes, funções e classes segundo a PEP 8.
+- Distinguir o que o interpretador **impõe** do que é apenas **convenção** verificada por ferramentas.
+- Sinalizar a intenção de imutabilidade de um valor com a convenção de maiúsculas e com `typing.Final`.
+- Revisar nomes em código gerado por IA antes de aceitá-lo.
 
 ---
 
 ## 📖 Conceito e Teoria
 
-Em Python, a **PEP 8** (*Style Guide for Python Code*) e a documentação oficial definem padrões de legibilidade para que o código seja fácil de ler e manter por qualquer pessoa da equipe. Mais do que estética, usar o padrão certo comunica a intenção do identificador logo na leitura.
+A **PEP 8** é o guia de estilo oficial do Python. Ela não é lei da linguagem: o código fora do padrão roda normalmente. Seu valor é a **consistência**: quando todos escrevem nomes do mesmo jeito, o código fica previsível e mais fácil de ler e manter.
 
-### Principais Estilos de Escrita
+Em Python, o **estilo do nome comunica o papel** do objeto:
 
-* **`snake_case`:** Palavras em minúsculas separadas por sublinhado (`_`). Ex.: `preco_unitario`.
-* **`PascalCase` (ou `CapWords`):** Primeira letra de cada palavra em maiúscula, sem separadores. Ex.: `PedidoCompra`.
-* **`UPPER_SNAKE_CASE`:** Palavras em maiúsculas separadas por sublinhado (`_`). Ex.: `LIMITE_CONEXOES`.
-* **`camelCase`:** Primeira palavra em minúscula e as seguintes com inicial maiúscula. Ex.: `precoUnitario` *(evitado em identificadores padrão do Python, salvo integração com APIs/bibliotecas externas que o exijam)*.
-* **`kebab-case`:** Palavras em minúsculas separadas por hífen (`-`). Ex.: `meu-projeto-python` *(usado em repositórios, pastas raiz e argumentos de linha de comando, mas **não** funciona diretamente em `import nome-modulo`)*.
+| Elemento | Estilo | Exemplo |
+|----------|--------|---------|
+| Variável | `snake_case` | `limite_saque` |
+| Função e método | `snake_case` | `calcular_media()` |
+| Constante | `UPPER_SNAKE_CASE` | `LIMITE_SAQUE` |
+| Classe | `CapWords` (PascalCase) | `ContaCorrente` |
+| Módulo (arquivo) | minúsculas, `_` se necessário | `utils_dados.py` |
+| Pacote | minúsculas, curto, sem `_` | `analise` |
 
-### Sintaxe Básica (Onde Cada Estilo é Esperado)
-
-```python
-# Constantes: UPPER_SNAKE_CASE
-TAXA_DESCONTO = 0.10
-
-# Variáveis e funções: snake_case
-valor_bruto = 200.0
-
-def calcular_valor_final(valor: float, desconto: float) -> float:
-    return valor * (1 - desconto)
-
-# Classes e exceções: PascalCase
-class CarrinhoCompras:
-    def adicionar_item(self, nome_item: str) -> None:
-        self.ultimo_item = nome_item
-
-```
-
-💻 Exemplos Práticos
-Exemplo 1: Comparação entre estilos e elementos da linguagem
-
-Mostra como identificar rapidamente o papel de cada nome em um pequeno trecho de código.
+### Sintaxe Básica
 
 ```python
-# Constante de nível de módulo
-VERSAO_PADRAO = "1.0"
+LIMITE_SAQUE = 1000        # constante: intenção de não mudar
+saldo_atual = 500          # variável: pode mudar
 
+def calcular_taxa(valor):  # função: snake_case
+    return valor * 0.01
 
-class UsuarioSistema:
-    """Representa um usuário com atributos e métodos em snake_case."""
-
-    def __init__(self, nome_completo: str, ativo: bool = True) -> None:
-        self.nome_completo = nome_completo
-        self.ativo = ativo
-
-    def desativar_conta(self) -> None:
-        self.ativo = False
-
-
-def formatar_saudacao(usuario: UsuarioSistema) -> str:
-    return f"Olá, {usuario.nome_completo} (v{VERSAO_PADRAO})"
-
-
-cliente = UsuarioSistema("Ana Paula")
-print(formatar_saudacao(cliente))
-
-```
-Exemplo 2: Nomes internos (_), nomes reservados e evitar sombreamento
-
-Em Python, não existe palavra-chave private rígida como em outras linguagens. A convenção usa sublinhados para indicar visibilidade e pede cuidado para não sobrescrever funções nativas.
-
-```Python
-
-# Evite: list = [1, 2, 3]  -> sobrescreve a função built-in list()
-# Prefira: numeros = [1, 2, 3]
-numeros = [1, 2, 3]
-total_itens = len(numeros)
-
-
-class ConexaoBanco:
-    def __init__(self, host: str) -> None:
-        self.host = host
-        self._cursor_ativo = False  # Uso interno por convenção (1 sublinhado)
-        self.__chave_interna = "xyz"  # Aplica name mangling (2 sublinhados)
-
-    def _preparar_sessao(self) -> None:
-        self._cursor_ativo = True
-
-    def abrir(self) -> None:
-        self._preparar_sessao()
-
+class ContaCorrente:       # classe: CapWords
+    pass
 ```
 
-⚠️ Armadilhas Comuns e Boas Práticas
+### Constante vs. variável: a mesma coisa, intenções diferentes
 
-    Evite: Usar nomes ambíguos como l, O ou I isolados (em muitas fontes, l parece 1 e O parece 0), ou sobrescrever str, list, dict, id, sum e type como nomes de variáveis.
+O mesmo valor `1000` pode ser nomeado de duas formas, conforme a **intenção**:
 
-    Prefira: Nomes descritivos no domínio do problema (total_faturas, buscar_cliente_por_id), manter um único idioma consistente por arquivo/projeto e usar snake_case em arquivos .py e pastas de pacotes (relatorios/, dados_clientes.py).
+```python
+LIMITE_SAQUE = 1000   # é uma regra fixa do sistema -> constante
+limite_saque = 1000   # é um valor que o programa vai alterar -> variável
+```
 
+O que decide é o papel do valor no programa, e não o valor em si.
 
-### Por que `__init__` e alguns nomes têm sublinhados (`_`)?
+### Nomes que fogem do padrão
 
-- **Métodos especiais (`__init__`):** Nomes com dois sublinhados no início e no fim (*dunder methods*) são reservados pela linguagem Python para comportamentos automáticos (como `__init__` ao criar um objeto). Use apenas os que existem no Python — não invente os seus.
-- **Um sublinhado (`_cursor_ativo`, `_preparar_sessao`):** Indica por convenção que o atributo ou método é de uso interno da classe. Não bloqueia o acesso, mas avisa que não faz parte da interface pública.
-- **Dois sublinhados à esquerda (`__chave_interna`):** Ativa o *name mangling*, renomeando internamente o atributo para `_ConexaoBanco__chave_interna` para evitar colisões em subclasses. Não é mecanismo de segurança nem criptografia.
+| Nome | Estilo | Por que não serve em Python |
+|------|--------|------------------------------|
+| `limiteSaque` | camelCase | Padrão de outras linguagens; a PEP 8 não o usa para variáveis |
+| `LimiteSaque` | CapWords | Reservado para **classes** |
+| `float limite_saque = 1000` | declaração tipada | Sintaxe inválida em Python (`SyntaxError`) |
 
+---
 
+## ⚙️ Como Funciona por Dentro (Quem Faz o Quê)
 
-### 🔗 Referências e Aprofundamento
+| Etapa | Responsável | O que acontece |
+|-------|-------------|----------------|
+| Aceitar o identificador | Interpretador (CPython) | Aceita qualquer nome válido (letras, dígitos, `_`; não começa com dígito; não é palavra reservada) |
+| Impedir reatribuição de `LIMITE_SAQUE` | **Ninguém** | Python não tem constante de verdade: é uma variável comum |
+| Cobrar o estilo (`snake_case`, etc.) | Time, *code review* e linters | `pylint` emite `invalid-name` (C0103); no `flake8` é preciso o plugin `pep8-naming`; no `ruff` ativam-se as regras `N` |
+| Cobrar `Final` | Verificadores de tipo (`mypy`, `pyright`) | Apontam reatribuição de nome marcado como `Final`; **não** há checagem em runtime |
 
-    PEP 8 — Style Guide for Python Code (Naming Conventions)
+> O interpretador não reclama de `limiteSaque`, nem de reatribuir `LIMITE_SAQUE`. Se o padrão importa, é preciso uma **ferramenta** ou uma **regra do time** para cobrá-lo.
 
-    Documentação Oficial do Python — Tutorial
+### Sinalizando imutabilidade com `typing.Final`
+
+```python
+from typing import Final
+
+LIMITE_SAQUE: Final = 1000
+
+LIMITE_SAQUE = 2000   # o programa roda; o mypy/pyright apontam erro
+```
+
+Em tempo de execução, nada impede a segunda atribuição. Quem a barra é a análise estática.
+
+---
+
+## 💻 Exemplos Práticos
+
+### Exemplo 1: Conta com limite de saque
+
+```python
+LIMITE_SAQUE = 1000
+
+saldo = 1500
+
+def sacar(valor):
+    if valor <= LIMITE_SAQUE and valor <= saldo:
+        return valor
+    return 0
+
+print(sacar(800))   # 800
+print(sacar(1200))  # 0
+```
+
+### Exemplo 2: Análise de dados
+
+```python
+TAXA_IMPOSTO = 0.15          # parâmetro fixo da análise
+
+vendas_brutas = [100.0, 250.0, 80.0]
+
+def aplicar_imposto(valores):
+    return [v * (1 - TAXA_IMPOSTO) for v in valores]
+
+vendas_liquidas = aplicar_imposto(vendas_brutas)
+```
+
+Nomes como `TAXA_IMPOSTO`, `vendas_brutas` e `aplicar_imposto` dispensam comentário: o nome já diz o papel.
+
+---
+
+## ⚠️ Pegadinhas e Erros Comuns
+
+| Erro / Armadilha | Por que acontece | Como evitar |
+|------------------|------------------|-------------|
+| Achar que `LIMITE_SAQUE` não pode ser alterada | É convenção, e não regra da linguagem | Usar `Final` + `mypy`, ou apenas confiar no padrão e na revisão |
+| Usar `limiteSaque` por hábito de outra linguagem | O camelCase é padrão em outras linguagens | Adotar `snake_case` |
+| Usar `LimiteSaque` para variável | CapWords é de classe | Reservar CapWords para `class` |
+| Declarar `float limite_saque` | Sintaxe de linguagem tipada | Atribuir direto (`limite_saque = 1000`) ou usar *type hint*: `limite_saque: float = 1000` |
+| Sombrear *built-ins* (`list`, `str`, `id`, `max`) | O nome é aceito e apenas oculta o original | Usar sufixo `_`: `lista_`, `id_`, ou um nome mais descritivo |
+| Usar palavra reservada (`class`, `def`, `from`) | O interpretador recusa | Sufixo `_`: `class_` |
+
+---
+
+## 🧭 Boas Práticas (e Quando Não Se Aplicam)
+
+- **Nomes descritivos:** `saldo_atual` é melhor que `s`. *Contexto:* em laços curtos e matemática, `i`, `j`, `x`, `n` são aceitos.
+- **Evitar acentos em identificadores:** `saldo_médio` é válido no Python 3, mas dificulta digitação, busca e compartilhamento. *Contexto:* em material didático em português, alguns times aceitam, e aí vale padronizar.
+- **Evitar `l`, `O` e `I` isolados:** confundem-se com `1` e `0`.
+- **Prefixo `_`:** `_valor` indica uso interno (convenção, sem imposição pelo interpretador).
+- **Comprimento de linha:** a PEP 8 sugere 79 caracteres. *Contexto:* muitos times adotam 88 ou 100 (o `black` usa 88), e isso é aceitável se for consistente.
+- **Constantes no nível do módulo:** é onde a convenção de maiúsculas é mais usual.
+
+> A PEP 8 afirma que **consistência com o projeto existente** vale mais que a regra isolada. Se o código já segue outro padrão, seguir o do projeto é preferível.
+
+---
+
+## 🤖 Python + IA: O que Conferir no Código Gerado
+
+- [ ] Variáveis e funções estão em `snake_case`?
+- [ ] Valores fixos (taxas, limites, caminhos) estão como `CONSTANTE` no topo do módulo, em vez de "números mágicos" soltos?
+- [ ] Há nomes genéricos (`data`, `df2`, `temp`, `x1`) que escondem o significado?
+- [ ] Algum nome sombreia um *built-in* (`list`, `dict`, `max`, `type`)?
+- [ ] Rodou um linter (`pylint`/`ruff`) no resultado?
+
+Código gerado por IA costuma **funcionar**, mas isso não garante que esteja no padrão. Revisar os nomes é parte de entender a análise.
+
+---
+
+## 📝 Perguntas de Fixação
+
+**1.** Seguindo a convenção, qual a melhor forma de declarar a **constante** limite do saque em Python?
+
+a) `float limite_saque = 1000`
+b) Nenhuma das alternativas.
+c) `LIMITE_SAQUE = 1000`
+d) `limiteSaque = 1000`
+e) `LimiteSaque = 1000`
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: c)** `LIMITE_SAQUE = 1000`
+
+**Por quê:** a PEP 8 recomenda `UPPER_SNAKE_CASE` para constantes. Python não impõe a imutabilidade: quem cobra o padrão são o time e os linters.
+**Por que as outras caem:** a) é sintaxe tipada (`SyntaxError`); d) é camelCase; e) é CapWords, reservado a classes; b) a c) está correta.
+
+</details>
+
+**2.** Seguindo a convenção, qual a melhor forma de declarar a **variável** limite do saque em Python?
+
+a) `LIMITE_SAQUE = 1000`
+b) Nenhuma das alternativas.
+c) `limiteSaque = 1000`
+d) `float limite_saque`
+e) `limite_saque = 1000`
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: e)** `limite_saque = 1000`
+
+**Por quê:** variáveis usam `snake_case` (PEP 8).
+**Por que as outras caem:** a) é o padrão de **constante**, e o enunciado pede variável; c) é camelCase; d) é sintaxe tipada e, além disso, a variável só passa a existir quando recebe um valor.
+
+</details>
+
+---
+
+## 🧠 Resumo Rápido
+
+- **Variável e função:** `snake_case`. **Constante:** `UPPER_SNAKE_CASE`. **Classe:** `CapWords`.
+- A convenção depende da **intenção** do valor, e não do valor em si.
+- Python **não tem constante de verdade**: o interpretador não impede reatribuição.
+- Quem cobra o estilo: time, *code review* e linters. Quem cobra `Final`: `mypy`/`pyright`.
+- Evite sombrear *built-ins* e palavras reservadas (use sufixo `_`).
+- Consistência com o projeto vale mais que a regra isolada.
+
+---
+
+## 🔗 Referências e Próximos Passos
+
+- PEP 8 - Style Guide for Python Code: https://peps.python.org/pep-0008/
+- Documentação do `typing.Final`: https://docs.python.org/3/library/typing.html#typing.Final
+- Próxima aula: `01-04-operadores.md`
