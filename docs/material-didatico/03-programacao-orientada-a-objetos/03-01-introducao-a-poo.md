@@ -2,7 +2,7 @@
 
 > **Módulo:** 3 - Programação Orientada a Objetos | **Nível:** Intermediário | **Tempo estimado:** 1h30
 > **Pré-requisitos:** `02-05-funcoes.md`
-> **Versão do Python considerada:** 3.8+ | **Última revisão:** 2026-12-18
+> **Versão do Python considerada:** 3.8+ | **Última revisão:** 2026-12-21
 
 ---
 
@@ -106,6 +106,51 @@ print(b.itens)           # []
 print(b.itens_padrao)    # ['y']  (compartilhado!)
 ```
 
+### Atributo de classe: compartilhado, mas **pode** ser alterado
+
+"Compartilhado" não significa "imutável". Ao ler `obj.atributo`, o Python procura primeiro na **instância** e depois na **classe**:
+
+```python
+class Conta:
+    banco = "XYZ"                      # atributo de CLASSE
+    taxa = 0.01
+
+    def __init__(self, titular):
+        self.titular = titular         # atributo de INSTÂNCIA
+
+a = Conta("Ana")
+b = Conta("Bia")
+print(a.__dict__, b.__dict__)          # {'titular': 'Ana'} {'titular': 'Bia'}
+
+Conta.taxa = 0.02                      # altera na CLASSE
+print(a.taxa, b.taxa)                  # 0.02 0.02  (todos enxergam)
+
+a.taxa = 0.05                          # atribuir pela INSTÂNCIA cria outro atributo
+print(a.taxa, b.taxa, Conta.taxa)      # 0.05 0.02 0.02
+
+del a.taxa                             # remove o da instância
+print(a.taxa)                          # 0.02  (volta a enxergar o da classe)
+```
+
+- Atributos de **instância** ficam em `obj.__dict__`: cada objeto tem os seus.
+- Atributos de **classe** ficam em `Classe.__dict__` e são compartilhados.
+- Atribuir pela instância (`a.taxa = ...`) **não altera** o da classe: cria um novo, que o "esconde". Para alterar o compartilhado, atribua pela **classe** (`Conta.taxa = ...`) ou por um `@classmethod` (`cls.taxa = ...`).
+- "Cada objeto tem uma **cópia**" é uma simplificação: o Python não copia o valor. Se dois objetos receberem o **mesmo objeto mutável**, eles o compartilham:
+
+```python
+class Cesta:
+    def __init__(self, itens):
+        self.itens = itens             # guarda a referência recebida
+
+lista = ["a"]
+c1 = Cesta(lista)
+c2 = Cesta(lista)
+c1.itens.append("b")
+print(c2.itens)                        # ['a', 'b']  (a mesma lista)
+```
+
+Quando isso for um problema, copie na entrada (`self.itens = list(itens)`).
+
 ### Tipos de método
 
 | Tipo | Decorador | Primeiro parâmetro | Uso |
@@ -177,6 +222,9 @@ print(s.media())   # 20.0
 | `return` em `__init__` com valor | `TypeError: __init__() should return None` | Não retornar nada |
 | Esquecer o `self` na definição do método | O Python passa a instância automaticamente | `def metodo(self, ...)` |
 | Atributo de classe mutável (`[]`, `{}`) | É compartilhado entre **todas** as instâncias | Criar em `__init__` com `self.` |
+| Achar que atributo de classe "não pode ser alterado" | Compartilhado não é imutável | `Classe.atributo = valor`; para constante, convenção `MAIÚSCULAS` ou `typing.Final` |
+| `a.taxa = 0.05` achando que muda para todos | Atribuir pela instância cria um atributo **novo** nela | Atribuir pela classe (`Conta.taxa = ...`) |
+| Dois objetos "compartilhando" a mesma lista recebida | O atributo guarda a **referência**, e não uma cópia | `list(itens)` ou `.copy()` na entrada |
 | `__constructor__`, `__destructor__`, `init` | Não existem ou não têm significado | `__init__` e `__del__` |
 | Achar que a POO é obrigatória | O Python é multiparadigma | Usar classes quando houver estado e comportamento relacionados |
 
@@ -250,6 +298,29 @@ a) `__destructor__`  b) `del`  c) `__init__`  d) `init`  e) `__del__`
 
 </details>
 
+**5.** Atributos de instância são diferentes para cada objeto (cada objeto tem uma cópia). (Verdadeiro/Falso)
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: Verdadeiro.**
+
+**Por quê:** ficam em `obj.__dict__`, um por instância, em geral criados em `__init__`.
+**Rigor técnico:** "cópia" é simplificação. Cada objeto tem sua própria **associação** nome → valor, mas, se receber um objeto mutável, o guarda por **referência** (e pode compartilhá-lo com outros).
+
+</details>
+
+**6.** Atributos de classe são compartilhados entre os objetos e não podem ser alterados. (Verdadeiro/Falso)
+
+<details>
+<summary>Ver resposta</summary>
+
+**Resposta: Falso.**
+
+**Por quê:** a primeira parte está certa (são compartilhados), mas a segunda está errada: podem ser alterados, pela classe (`Conta.taxa = 0.02`). Atribuir pela instância cria um atributo novo nela, sem alterar o da classe.
+
+</details>
+
 ---
 
 ## 🧠 Resumo Rápido
@@ -258,7 +329,9 @@ a) `__destructor__`  b) `del`  c) `__init__`  d) `init`  e) `__del__`
 - `__new__` cria, `__init__` inicializa, `__del__` finaliza (sem garantia).
 - `del` remove um nome, e não necessariamente o objeto.
 - POO é um paradigma; Python é multiparadigma e tudo é objeto.
-- Atributo de classe é compartilhado; atributo de instância é por objeto.
+- Atributo de classe é compartilhado; atributo de instância é por objeto (`obj.__dict__`).
+- Atributo de classe **pode** ser alterado (pela classe); atribuir pela instância cria outro atributo.
+- Objeto mutável recebido em `__init__` é guardado por referência, e não copiado.
 
 ---
 
