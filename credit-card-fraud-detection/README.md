@@ -17,10 +17,9 @@ O objetivo é identificar transações fraudulentas (`Class = 1`) em relação �
 | RandomForest (balanced) | 0.9605 | 0.7449 | 0.8391 | 73 | 3 | 25 | 56861 |
 | XGBoost (scale_pos_weight) | 0.8737 | 0.8469 | 0.8601 | 83 | 12 | 15 | 56852 |
 
-
 ## 4. Limiar de Decisão e Explicabilidade (SHAP)
-- **Limiar (`0.5` vs. `0.3`):** reduzir o limiar de `0.5` para `0.3` sobre `predict_proba` aumenta a sensibilidade para fraudes (tendendo a reduzir `FN` / elevar `Recall`), ao custo de mais alertas falsos (`FP` maior / `Precision` menor). O ajuste final depende do custo operacional de fraudes perdidas versus bloqueios/revisões indevidas.
-- **Importância global e SHAP:** variáveis de PCA (como `V14`, `V4`, `V12`, `V10`, conforme sua execução) lideram a relevância global; na explicação individual de uma fraude, valores SHAP positivos (`> 0`) empurram o score para a classe `1`, enquanto valores negativos (`< 0`) puxam para a classe `0`.
+- **Limiar (`0.5` vs. `0.3`):** reduzir o limiar de `0.5` para `0.3` sobre `predict_proba` aumenta a sensibilidade para fraudes (reduzindo `FN` e elevando `Recall`), ao custo de mais falsos positivos (`FP` maior e `Precision` menor). A escolha final depende do custo de deixar fraudes passarem versus o atrito de alertas/revisões em compras legítimas.
+- **Importância global e SHAP:** registre aqui as variáveis no topo da importância global na sua rodada e o resumo da explicação local da fraude inspecionada (quais features tiveram impacto positivo `> 0` elevando o score de fraude e quais tiveram impacto negativo `< 0` puxando para a classe normal).
 
 ## 5. Mudanças em Relação à Expert
 - Uso de `Amount_log` em substituição a `Amount` na matriz `X`.
