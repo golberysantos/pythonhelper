@@ -1,5 +1,10 @@
 # Detecção de Fraude em Cartão de Crédito
 
+## Arquivos e Referências
+- Notebook principal: [credit_card_fraud_detection.ipynb](./credit_card_fraud_detection.ipynb)
+- Execução interativa no Colab: [Abrir notebook no Google Colab](https://colab.research.google.com/drive/1fqhh0aE4gt3PppGsCC8iOwB7As2W4RC7)
+- Dataset oficial (carregado em memória via `pandas`, sem commit no Git): [TensorFlow creditcard.csv](https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv)
+
 ## 1. Problema e Desbalanceamento
 O objetivo é identificar transações fraudulentas (`Class = 1`) em relação às normais (`Class = 0`) a partir do dataset oficial `creditcard.csv` (284.807 transações, 31 colunas originais: `Time`, `V1`–`V28`, `Amount` e `Class`), carregado diretamente da URL no Google Colab sem salvar o CSV no repositório.
 - **Desbalanceamento:** ~284.315 transações normais (~99,83%) contra 492 fraudes (~0,17%), tornando a acurácia isolada enganosa e exigindo foco em métricas da classe positiva (`Recall`, `Precision`, `F1-score` e `PR-AUC`).
