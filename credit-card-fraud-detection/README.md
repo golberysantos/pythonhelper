@@ -19,7 +19,8 @@ O objetivo é identificar transações fraudulentas (`Class = 1`) em relação �
 
 ## 4. Limiar de Decisão e Explicabilidade (SHAP)
 - **Limiar (`0.5` vs. `0.3`):** reduzir o limiar de `0.5` para `0.3` sobre `predict_proba` aumenta a sensibilidade para fraudes (reduzindo `FN` e elevando `Recall`), ao custo de mais falsos positivos (`FP` maior e `Precision` menor). A escolha final depende do custo de deixar fraudes passarem versus o atrito de alertas/revisões em compras legítimas.
-- **Importância global e SHAP:** registre aqui as variáveis no topo da importância global na sua rodada e o resumo da explicação local da fraude inspecionada (quais features tiveram impacto positivo `> 0` elevando o score de fraude e quais tiveram impacto negativo `< 0` puxando para a classe normal).
+- **Importância global e SHAP:** no XGBoost, o top 5 da importância nativa foi liderado por `V14` (`0.5739`), `V4` (`0.0608`), `V12` (`0.0457`), `V8` (`0.0263`) e `V7` (`0.0184`), enquanto a média de `|SHAP|` na amostra destacou `V14` (`2.5727`), `V4` (`1.8559`), `V12` (`0.8986`), `V10` (`0.7431`) e `V11` (`0.6560`).
+- **Explicação local (transação posição 1109 / índice original `153835`):** partindo do valor base `expected_value = -0.1059` com soma SHAP de `+12.8036`, as variáveis que mais empurraram o score para cima (`SHAP > 0`) foram `V14` (`+4.8764`), `V10` (`+1.8929`), `V4` (`+1.8413`), `V11` (`+0.9937`) e `V3` (`+0.8317`), superando os impactos negativos (`SHAP < 0`) de `V26` (`-0.3159`), `V20` (`-0.2774`), `V5` (`-0.2307`), `Amount_log` (`-0.2279`) e `V25` (`-0.1796`).
 
 ## 5. Mudanças em Relação à Expert
 - Uso de `Amount_log` em substituição a `Amount` na matriz `X`.
