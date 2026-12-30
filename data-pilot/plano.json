@@ -3,35 +3,159 @@
   "atualizado_em": "2026-12-30",
   "projeto": "Data Pilot (desafio DIO)",
   "como_usar": "Fonte oficial do plano. Ler antes de cada sessão e atualizar ao concluir uma tarefa. Arquivo público: não registrar chaves nem dados pessoais.",
-  "repositorio": {"url": "https://github.com/golberysantos/pythonhelper", "branch": "main", "pasta": "data-pilot"},
+  "repositorio": {
+    "url": "https://github.com/golberysantos/pythonhelper",
+    "branch": "main",
+    "pasta": "data-pilot",
+    "fluxo": "Commit em feat/golbery e PR para a main"
+  },
   "forma_de_trabalho": "Uma tarefa por vez; só avançar após os critérios de aceite passarem.",
   "decisoes": [
-    {"data": "2026-12-30", "decisao": "Usar subpasta no pythonhelper", "motivo": "Evitar um repositório por desafio (já há mais de 40)"},
-    {"data": "2026-12-30", "decisao": "Controlar plano e checklist neste JSON", "motivo": "Não depender do histórico do chat"},
-    {"data": "2026-12-30", "decisao": "namaca/data-pilot não é do usuário; é a origem do sales.csv usado", "motivo": "Dar crédito à fonte"},
-    {"data": "2026-12-30", "decisao": "Taxa de cancelamento usa concluídos + cancelados; demais métricas só concluídos", "motivo": "O cálculo precisa dos cancelados"}
+    {
+      "data": "2026-12-30",
+      "decisao": "Usar subpasta no pythonhelper",
+      "motivo": "Evitar um repositório por desafio (já há mais de 40)"
+    },
+    {
+      "data": "2026-12-30",
+      "decisao": "Controlar plano e checklist neste JSON",
+      "motivo": "Não depender do histórico do chat"
+    },
+    {
+      "data": "2026-12-30",
+      "decisao": "namaca/data-pilot não é do usuário; é a origem do sales.csv usado",
+      "motivo": "Dar crédito à fonte"
+    },
+    {
+      "data": "2026-12-30",
+      "decisao": "Taxa de cancelamento usa concluídos + cancelados; demais métricas só concluídos",
+      "motivo": "O cálculo precisa dos cancelados"
+    }
   ],
   "referencia_dos_dados": {
     "origem": "https://github.com/namaca/data-pilot/blob/main/data/sales.csv",
-    "linhas": 500, "receita": 653416.96, "pedidos_concluidos": 295, "ticket_medio": 2214.97,
-    "clientes_unicos": 94, "receita_media_por_cliente": 6951.24, "taxa_cancelamento_pct": 41.0
+    "linhas": 500,
+    "receita": 653416.96,
+    "pedidos_concluidos": 295,
+    "ticket_medio": 2214.97,
+    "clientes_unicos": 94,
+    "receita_media_por_cliente": 6951.24,
+    "taxa_cancelamento_pct": 41.0
   },
   "em_aberto": [
     "Confirmar com a DIO se um link de repositório com o projeto em subpasta é aceito",
     "Chat ainda não testado com o OpenRouter real"
   ],
-  "tarefa_atual": 1,
+  "tarefa_atual": 2,
   "tarefas": [
-    {"id": 1, "titulo": "Estrutura base", "status": "em_andamento", "checklist": [
-      {"item": "data-pilot/ com .gitignore, .env.example, requirements.txt, sales.csv, README.md e plano.json", "feito": false},
-      {"item": "git check-ignore confirma que .env é ignorado", "feito": false},
-      {"item": "commit e push conferidos no GitHub", "feito": false}]},
-    {"id": 2, "titulo": "Preparo dos dados", "status": "pendente", "checklist": [{"item": "data_prep.py gera sales_clean.csv com 500 linhas e testes passam", "feito": false}]},
-    {"id": 3, "titulo": "Métricas e testes", "status": "pendente", "checklist": [{"item": "Valores iguais à referência", "feito": false}]},
-    {"id": 4, "titulo": "Painel", "status": "pendente", "checklist": [{"item": "streamlit run app.py com filtro por categoria", "feito": false}]},
-    {"id": 5, "titulo": "Chat com OpenRouter", "status": "pendente", "checklist": [{"item": "Resposta real com chave no .env", "feito": false}]},
-    {"id": 6, "titulo": "Ferramentas", "status": "pendente", "checklist": [{"item": "Modelo chama a função correta; chat bate com o painel", "feito": false}]},
-    {"id": 7, "titulo": "Melhoria", "status": "pendente", "checklist": [{"item": "Melhoria escolhida, testada e documentada", "feito": false}]},
-    {"id": 8, "titulo": "README e entrega", "status": "pendente", "checklist": [{"item": "Instalação, ferramentas, prints e link enviado", "feito": false}]}
+    {
+      "id": 1,
+      "titulo": "Estrutura base",
+      "status": "concluida",
+      "checklist": [
+        {
+          "item": "data-pilot/ com .gitignore, .env.example, requirements.txt, sales.csv, README.md e plano.json",
+          "feito": true
+        },
+        {
+          "item": "git check-ignore confirma que .env é ignorado",
+          "feito": true
+        },
+        {
+          "item": "commit e push conferidos no GitHub",
+          "feito": true
+        }
+      ],
+      "evidencia": "Commit 3c4831e, na main pelo PR #8; 6 arquivos, nenhum .env versionado"
+    },
+    {
+      "id": 2,
+      "titulo": "Preparo dos dados",
+      "status": "em_andamento",
+      "checklist": [
+        {
+          "item": "Ambiente virtual e dependências instaladas",
+          "feito": false
+        },
+        {
+          "item": "data_prep.py criado",
+          "feito": false
+        },
+        {
+          "item": "test_data_prep.py passando",
+          "feito": false
+        },
+        {
+          "item": "sales_clean.csv gerado com 500 linhas",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "Métricas e testes",
+      "status": "pendente",
+      "checklist": [
+        {
+          "item": "Valores iguais à referência",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "Painel",
+      "status": "pendente",
+      "checklist": [
+        {
+          "item": "streamlit run app.py com filtro por categoria",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "titulo": "Chat com OpenRouter",
+      "status": "pendente",
+      "checklist": [
+        {
+          "item": "Resposta real com chave no .env",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "titulo": "Ferramentas",
+      "status": "pendente",
+      "checklist": [
+        {
+          "item": "Modelo chama a função correta; chat bate com o painel",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "titulo": "Melhoria",
+      "status": "pendente",
+      "checklist": [
+        {
+          "item": "Melhoria escolhida, testada e documentada",
+          "feito": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "titulo": "README e entrega",
+      "status": "pendente",
+      "checklist": [
+        {
+          "item": "Instalação, ferramentas, prints e link enviado",
+          "feito": false
+        }
+      ]
+    }
   ]
 }
